@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Core do projeto: Framework e ferramentas principais
-gem "rails", "7.2.2.1" # Versão estável do Rails
+gem "rails", "8.0.2" # Versão estável do Rails
 gem "propshaft"       # Gerenciamento do pipeline de assets
 gem "pg"              # Banco de dados PostgreSQL para todos os ambientes
 gem "puma", ">= 5.0"  # Servidor web para executar a aplicação
