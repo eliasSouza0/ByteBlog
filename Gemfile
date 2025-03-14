@@ -34,7 +34,7 @@ gem "dotenv-rails", groups: [ :development, :test ] # Carregar variáveis de amb
 
 # Desenvolvimento e testes
 group :development, :test do
-  gem "rspec-rails", "~> 6.0"            # Framework de testes
+  gem "rspec-rails", "~> 7.1"            # Framework de testes
   gem "factory_bot_rails"               # Gerador de dados para testes
   gem "capybara"                        # Testes de integração e sistema
   gem "selenium-webdriver"              # Driver para testes de sistema
