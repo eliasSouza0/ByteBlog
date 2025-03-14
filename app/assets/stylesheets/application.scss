@@ -1,0 +1,252 @@
+// Definindo as variáveis para as cores principais
+$primary-color: #479f3a; /* Verde principal */
+$secondary-color: #AFC8AD; /* Verde pastel suave */
+$accent-color: #FFB996; /* Laranja pastel */
+$text-color: #5D6D7E; /* Azul pastel escuro */
+$bg-color:   #f5c896; /* Cor de fundo laranja claro */
+$error-color: #FFD9D9; /* Vermelho pastel suave */
+$error-text-color: #8B3A3A; /* Vermelho pastel escuro */
+
+// Importando o Bootstrap
+@import "bootstrap"; /* Importando o Bootstrap */
+
+/*
+ ===========================================
+  🌿 Estilização Principal - ByteBlog
+ ===========================================
+ */
+
+/* Navbar Custom */
+.navbar {
+    margin-bottom: 20px;
+    background-color: $secondary-color;
+    border-radius: 8px;
+    padding: 10px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFFFFF !important;
+}
+
+.nav-item .nav-link {
+    font-size: 16px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: #FFFFFF !important;
+}
+
+.nav-item .nav-link:hover {
+    background-color: $accent-color;
+    color: white !important;
+}
+
+/* Links em Geral */
+.btn-link {
+    color: $text-color;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+/* 
+ ===========================================
+  🎨 Formulários: Login, Registro, etc.
+ ===========================================
+ */
+
+.form-signin {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: $bg-color;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: $text-color;
+}
+
+.form-control {
+    padding: 12px 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid $secondary-color;
+}
+
+.form-control:focus {
+    border-color: $accent-color;
+    box-shadow: 0 0 6px rgba(255, 185, 150, 0.6);
+}
+
+
+/* 
+ ===========================================
+  🎭 Estilização de Botões
+ ===========================================
+ */
+
+ 
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: $accent-color;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: darken($accent-color, 10%);
+}
+
+ .btn-secondary {
+    background-color: #E67E22;
+    color: $text-color;
+    border: 1px solid $text-color;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #D35400;
+    color: white;
+}
+
+/* Padding em Botões e Formulários */
+.mb-4 {
+    margin-bottom: 20px;
+}
+
+.m-2 {
+    margin: 10px;
+}
+
+/* 
+ ===========================================
+  ❌ Estilo para Erros
+ ===========================================
+ */
+
+#error_explanation {
+    background-color: $error-color;
+    color: $error-text-color;
+    border: 1px solid lighten($error-text-color, 20%);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#error_explanation h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+#error_explanation ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#error_explanation li {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+/* 
+ ===========================================
+  🏠 Ajustes no Conteúdo Principal
+ ===========================================
+ */
+
+.container {
+    padding: 40px;
+    background-color: $bg-color;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Ajuste de responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .form-signin {
+        max-width: 100%;
+        padding: 20px;
+    }
+}
+
+.mt-4 {
+    margin-top: 20px;
+}
+
+
+/* Separa visualmente os posts com uma linha e espaçamento */
+.post-separator {
+    border-color: #ECF0F1; /* Cor do limite da linha */
+    margin: 20px 0; /* Espaçamento acima e abaixo da linha */
+  }
+  
+  /* Estiliza o botão de edição de posts */
+  .edit-post-button {
+    background-color: #E67E22; /* Cor de fundo laranja */
+    border: none; /* Remove a borda padrão */
+    padding: 10px 20px; /* Espaçamento interno do botão */
+    border-radius: 5px; /* Bordas arredondadas */
+    text-decoration: none; /* Remove sublinhado de link, se houver */
+    color: #ffffff; /* Cor do texto (branco) */
+  }
+  
+  /* Exibe o autor do post com um estilo discreto */
+  .post-author {
+    display: block; /* Garante que o texto ocupe toda a largura disponível */
+    color: #666666; /* Cor do texto (cinza claro) */
+    font-size: 14px; /* Tamanho da fonte */
+    margin-top: 20px; /* Espaçamento acima do autor */
+  }
+  
+
+/* 
+ ===========================================
+  🔗 Links Personalizados
+ ===========================================
+ */
+
+.text-link {
+    color: $text-color;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+    color: $accent-color;
+}
+
+
+
+
+
+/* 
+ ===========================================
+  📦 Estilização de Cards
+ ===========================================
+ */
+
+.card {
+    background-color: $bg-color;
+    border: 1px solid $secondary-color;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+

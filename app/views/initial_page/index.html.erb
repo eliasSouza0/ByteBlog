@@ -1,0 +1,68 @@
+<%# Verifica se o usuário está logado %>
+<% if user_signed_in? %>
+  <div class="text-center mb-4">
+    <h2 style="color: #2C3E50;">Bem-vindo, <%= current_user.name %></h2>
+
+    <%# Botão para criar um novo post %>
+    <%= link_to 'Criar Post', new_post_path, class: 'btn btn-primary mr-2', style: 'background-color: #E67E22; border-color: #E67E22;' %>
+
+    <%# Botão para visualizar os posts do usuário atual %>
+    <%= link_to 'Meus Posts', my_posts_path, class: 'btn btn-info', style: 'background-color: #ECF0F1; border-color: #ECF0F1;' %>
+  </div>
+<% else %>
+  <div class="text-center mb-4">
+    <h2 style="color: #2C3E50;">Seja bem-vindo ao ByteBlog!</h2>
+    <h5 style="color:#213447;">Onde cada linha de código conta uma história!!</h5>
+
+<% end %>
+
+<hr class="my-4" style="border-color: #ECF0F1;">
+
+<h3 class="text-center mb-4" style="color: #2C3E50;">Posts Recentes:</h3>
+
+<%# Verifica se há posts para exibir %>
+<% if @posts.any? %>
+  <div class="row">
+    <%# Itera sobre os posts e exibe cada um %>
+    <% @posts.each do |post| %>
+      <div class="col-md-6 mb-4">
+        <div class="card" style="background-color: #f5c896; border-color: #f5c896;">
+          <div class="card-body">
+            
+            <%# Título do post com link para a página de detalhes %>
+            <h4 class="card-title" style="color: #2C3E50;">
+              <%= link_to post.title, post_path(post), class: 'text-decoration-none', style: 'color: #2C3E50;', aria: { label: "Leia mais sobre #{post.title}" } %>
+            </h4>
+            
+
+            <%# Descrição do post (limitada a 100 caracteres) %>
+            <p class="card-text" style="color: #2C3E50;"><%= post.description.truncate(100) %></p>
+
+            <!-- Divisor visual -->
+            <hr style="border-color: #ECF0F1; margin-bottom: 5px;">
+
+            <!-- Conteudo do post -->
+            <p class="post-content" style="color: #333333; font-size: 20px; line-height: 1.6;">
+              <%= post.content %>
+            </p>
+
+
+
+            <!-- Informações do autor -->
+          <% if post.user %>
+          <small class="post-author" style= "text-align: right">
+            Post escrito por <%= post.user.name %>
+          </small>
+          <% end %>
+
+
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center">
+    <p style="color: #2C3E50;">Nenhum post disponível no momento. Que tal criar o primeiro?</p>
+  </div>
+<% end %>

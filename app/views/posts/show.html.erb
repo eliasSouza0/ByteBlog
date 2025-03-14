@@ -1,0 +1,55 @@
+<h2 class="text-center mb-4">Área de blogs</h2>
+<!-- Verifica se o post está presente -->
+<% if @post.present? %>
+  <div class="post-details" style="max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f5c896; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+    
+    <!-- Título do post -->
+    <h2 style="color: #2C3E50; font-size: 28px; margin-bottom: 20px;">
+      <%= @post.title %>
+    </h2>
+
+    <!-- Descrição do post -->
+    <p style="color: #333333; font-size: 16px; line-height: 1.2;">
+      <%= @post.description %>
+    </p>
+    
+    <!-- Divisor visual -->
+    <hr style="border-color: #ECF0F1; margin-bottom: 5px;">
+
+    <!-- Conteudo do post -->
+    <p style="color: #333333; font-size: 20px; line-height: 1.6;">
+      <%= @post.content %>
+    </p>
+
+
+    <!-- Botões de ação (visíveis apenas para o autor do post) -->
+    <% if user_signed_in? && current_user.present? && current_user == @post.user %>
+      <div style="margin-top: 20px;">
+        <%= link_to 'Editar', edit_post_path(@post), class: 'btn btn-warning', style: "background-color: #8ef75e; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: #ffffff; margin-right: 10px;" %>
+        <%= link_to 'Excluir', post_path(@post), method: :delete, data: { confirm: 'Tem certeza que deseja excluir este post?' }, class: 'btn btn-danger', style: "background-color: #E74C3C; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: #ffffff;" %>
+      </div>
+    <% end %>
+
+    <!-- Botão para voltar à lista de posts -->
+   <div> 
+    <%= link_to 'Voltar', root_path, class: 'btn btn-secondary', style: "background-color: #ECF0F1; color: #2C3E50; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-top: 20px;" %>
+  </div>
+  
+  <!-- Informações do autor -->
+    <% if @post.user %>
+    <small class="post-author" style= "text-align: right">
+      Post escrito por <%= @post.user.name %>
+    </small>
+    <% end %>
+
+
+<% else %>
+  <!-- Mensagem de erro caso o post não exista -->
+  <div class="text-center" style="color: #E74C3C; font-size: 18px; margin-top: 20px;">
+    <p>Erro: Este post não foi encontrado ou foi removido.</p>
+    <%= link_to 'Voltar à página inicial', root_path, class: 'btn btn-primary', style: "background-color: #3498DB; color: #ffffff; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-top: 10px;" %>
+  </div>
+<% end %>
+
+<%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
+

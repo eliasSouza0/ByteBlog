@@ -1,0 +1,26 @@
+<!-- app/views/posts/index.html.erb -->
+<!-- Container principal para listar posts recentes -->
+<div class="posts-list" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+  <!-- Título da página -->
+  <h1 style="color: #2C3E50; font-size: 32px; margin-bottom: 20px;">Posts Recentes</h1>
+
+  <!-- Botão para criar um novo post (visível apenas para usuários logados) -->
+  <% if user_signed_in? %>
+    <%= link_to "Criar Post", new_post_path, class: "btn btn-primary", style: "background-color: #E67E22; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: #ffffff; margin-bottom: 20px;" %>
+  <% else %>
+    <p style="color: #666666; font-size: 14px; margin-bottom: 20px;">
+      <%= link_to "Faça login para criar um post", new_user_session_path, style: "color: #E67E22; text-decoration: none;" %>
+    </p>
+  <% end %>
+
+  <!-- Link para listar apenas os posts do usuário logado -->
+  <%= link_to "Meus Posts", my_posts_path, class: "btn btn-secondary", style: "background-color: #ECF0F1; color: #2C3E50; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-bottom: 20px;" %>
+
+  <!-- Lista de posts -->
+  <div class="posts-container">
+    <% @posts.each do |post| %>
+      <!-- Renderiza o partial 'post_template' para cada post -->
+      <%= render partial: 'post_template', locals: { post: post } %>
+    <% end %>
+  </div>
+</div>

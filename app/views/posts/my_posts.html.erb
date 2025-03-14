@@ -1,0 +1,44 @@
+<!-- app/views/posts/my_posts.html.erb -->
+<!-- Container principal para listar os posts do usuário -->
+<div class="my-posts" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+  <!-- Título da página -->
+  <h2 style="color: #2C3E50; font-size: 28px; margin-bottom: 20px;">Meus Posts</h2>
+
+  <!-- Verifica se há posts para exibir -->
+  <% if @posts.any? %>
+    <!-- Lista de posts -->
+    <ul style="list-style: none; padding: 0;">
+      <% @posts.each do |post| %>
+        <li style="background-color: #f5c896; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); padding: 20px; margin-bottom: 20px;">
+          <!-- Título do post com link para a página de detalhes -->
+          <h3 style="color: #2C3E50; font-size: 24px; margin-bottom: 10px;">
+            <%= link_to post.title, post_path(post), style: "color: #2C3E50; text-decoration: none;" %>
+          </h3>
+
+          <!-- Descrição resumida do post -->
+          <p style="color: #333333; font-size: 16px; line-height: 1.6;">
+            <%= post.description.truncate(100) %>
+          </p>
+
+
+          <!-- Conteúdo do post -->
+          <p style="color: #333333; font-size: 16px; line-height: 1.6;">
+            <%= post.content %>
+          </p>
+
+          <!-- Botões para editar e excluir o post -->
+          <div style="margin-top: 10px;">
+            <%= link_to 'Editar', edit_post_path(post), class: 'btn btn-warning', style: "background-color:rgb(155, 226, 88); border: none; padding: 8px 16px; border-radius: 5px; text-decoration: none; color: #ffffff; margin-right: 10px;" %>
+            <%= link_to 'Excluir', post_path(post), method: :delete, data: { confirm: 'Tem certeza que deseja excluir este post?' }, class: 'btn btn-danger', style: "background-color: #E74C3C; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: #ffffff;" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <!-- Mensagem exibida quando o usuário não tem posts -->
+    <p style="color: #666666; font-size: 16px;">Você ainda não criou nenhum post.</p>
+  <% end %>
+
+  <!-- Botão para criar um novo post -->
+  <%= link_to 'Criar Novo Post', new_post_path, class: 'btn btn-primary', style: "background-color: #E67E22; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: #ffffff; margin-top: 20px;" %>
+</div>

@@ -1,0 +1,48 @@
+<!-- app/views/posts/show.html.erb -->
+<!-- Container principal para exibir os detalhes de um post -->
+<div class="post-details" style="max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f5c896; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+  <!-- Título do post -->
+  <h1 class="post-title" style="color: #2C3E50; font-size: 28px; margin-bottom: 20px;">
+    <%= post.title %>
+  </h1>
+
+  <!-- Divisor visual -->
+  <hr style="border-color: #ECF0F1; margin-bottom: 5px;">
+
+  <!-- Descrição do post -->
+  <p class="post-content" style="color: #333333; font-size: 16px; line-height: 1.6;">
+    <%= post.description %>
+  </p>
+  
+  <!-- Divisor visual -->
+    <hr style="border-color: #ECF0F1; margin-bottom: 5px;">
+
+  <!-- Conteudo do post -->
+  <p class="post-content" style="color: #333333; font-size: 20px; line-height: 1.6;">
+    <%= post.content %>
+  </p>
+
+
+<% if @post && @post.user %>
+  <!-- Verifica se o post existe e se o post tem um usuário associado -->
+
+  <% if current_user && @post.user == current_user %>
+    <!-- Verifica se o usuário do post é o mesmo que o usuário logado (current_user) -->
+
+    <hr class="post-separator">
+    <!-- Linha horizontal para separar a seção de edição do post -->
+
+    <%= link_to 'Editar Post', edit_post_path(@post), class: "btn btn-primary edit-post-button" %>
+    <!-- Exibe o link para editar o post apenas se o usuário logado for o autor do post -->
+  
+  <% end %> 
+
+<% end %>
+
+<!-- Informações do autor -->
+<% if post.user %>
+  <small class="post-author">
+    Post escrito por <%= post.user.name %>
+  </small>
+<% end %>
+

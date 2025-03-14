@@ -1,0 +1,46 @@
+<!-- app/views/posts/new.html.erb -->
+<!-- Container principal para criar um novo post -->
+<div class="new-post" style="max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f5c896; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+  <!-- Título da página -->
+  <h2 style="color: #2C3E50; font-size: 28px; margin-bottom: 20px;">Criar um Novo Post</h2>
+
+  <!-- Formulário para criar um novo post -->
+  <%= form_with model: @post, local: true do |form| %>
+    <!-- Exibição de erros (se houver) -->
+    <% if @post.errors.any? %>
+      <div class="alert alert-danger" style="background-color: #F8D7DA; color: #721C24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <h4 style="margin-top: 0;">Erro(s) ao salvar o post:</h4>
+        <ul style="margin-bottom: 0;">
+          <% @post.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Campo para o título do post -->
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= form.label :title, 'Título', style: "font-weight: bold; color: #2C3E50;" %>
+      <%= form.text_field :title, class: 'form-control', required: true, style: "border-color: #ECF0F1; border-radius: 5px; padding: 10px;" %>
+    </div>
+
+    <!-- Campo para a descrição do post -->
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= form.label :description, 'Descrição', style: "font-weight: bold; color: #2C3E50;" %>
+      <%= form.text_field :description, class: 'form-control', rows: 5, required: true, style: "border-color: #ECF0F1; border-radius: 5px; padding: 10px;" %>
+    </div>
+
+    <!-- Campo para o conteúdo do post -->
+    <div class="form-group" style="margin-bottom: 20px;">
+      <%= form.label :content, 'Conteúdo', style: "font-weight: bold; color: #2C3E50;" %>
+      <%= form.text_area :content, class: 'form-control', rows: 5, required: true, style: "border-color: #ECF0F1; border-radius: 5px; padding: 10px;" %>
+    </div>
+
+
+    <!-- Botão para criar o post -->
+    <%= form.submit 'Criar Post', class: 'btn btn-primary', style: "background-color: #E67E22; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: #ffffff;" %>
+  <% end %>
+
+  <!-- Link para voltar à lista de posts -->
+  <%= link_to 'Voltar', posts_path, class: 'btn btn-secondary', style: "background-color: #ECF0F1; color: #2C3E50; border: none; padding: 10px 20px; border-radius: 5px; text-decoration: none; margin-top: 20px;" %>
+</div>

@@ -1,0 +1,41 @@
+<h2 class="text-center mb-4">Esqueceu sua senha?</h2>
+<!-- Exibe um título centralizado que pergunta se o usuário esqueceu a senha. -->
+
+<% if resource.errors.any? %>
+  <!-- Verifica se existem erros de validação (como um e-mail não registrado ou incorreto) -->
+  <div class="alert alert-danger">
+    <!-- Cria uma caixa de alerta de erro -->
+    <ul>
+      <% resource.errors.full_messages.each do |message| %>
+        <!-- Para cada erro de validação, exibe uma mensagem na lista -->
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+<!-- Fim do bloco de erros -->
+
+<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "form-signin" }) do |f| %>
+  <!-- Inicia o formulário de recuperação de senha. 'resource' é o objeto User que está sendo recuperado e 'f' é o formulário que será preenchido. -->
+
+  <div class="mb-3">
+    <%= f.label :email, class: "form-label" %>
+    <!-- Cria um rótulo para o campo de email -->
+    <%= f.email_field :email, class: "form-control", autofocus: true, autocomplete: "email", placeholder: "Digite seu e-mail", required: true %>
+    <!-- Cria um campo de entrada para o email do usuário, com a classe 'form-control' para estilização com Bootstrap.
+         'autofocus' permite que o campo seja focado automaticamente ao carregar a página.
+         'autocomplete' define o preenchimento automático como 'email', e o campo é obrigatório. -->
+  </div>
+
+  <div class="text-center">
+    <%= f.submit "Enviar instruções de recuperação", class: "btn btn-primary w-100" %>
+    <!-- Cria um botão de envio com o texto "Enviar instruções de recuperação", com estilo de botão primário e largura total. -->
+  </div>
+
+<% end %>
+<!-- Fim do formulário -->
+
+<div class="text-center mt-3">
+  <%= render "devise/shared/links" %>
+  <!-- Renderiza os links compartilhados do Devise, como o link para "Voltar para o login". -->
+</div>

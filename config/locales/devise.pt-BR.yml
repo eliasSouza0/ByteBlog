@@ -1,0 +1,11 @@
+pt-BR:
+  devise:
+    sessions:
+      signed_in: 'Você já está logado.'
+    registrations:
+      signed_up: 'Bem-vindo(a)! Sua conta foi criada com sucesso.'
+      updated: 'Sua conta foi atualizada com sucesso.'
+      destroyed: 'Sua conta foi deletada com sucesso.'
+    errors:
+      messages:
+        already_authenticated: 'Você já está autenticado.'

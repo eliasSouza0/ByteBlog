@@ -1,0 +1,43 @@
+<!-- app/views/layouts/_navbar.html.erb -->
+<!-- Navbar principal do ByteBlog -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #2C3E50;">
+  <div class="container-fluid">
+    <!-- Logo/Brand do ByteBlog -->
+    <%= link_to 'ByteBlog', root_path, class: "navbar-brand" %>
+
+    
+    <!-- Itens da navbar -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Links à esquerda (Início, Meus Posts, Criar Post) -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to 'Início', root_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Meus Posts', my_posts_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Criar Post', new_post_path, class: "nav-link" %>
+        </li>
+      </ul>
+
+      <!-- Links à direita (Autenticação: Login, Registrar, Sair) -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <% if user_signed_in? %>
+          <!-- Botão de Sair (visível apenas para usuários logados) -->
+          <li class="nav-item">
+            <%= link_to "Sair", destroy_user_session_path, method: :delete, class: "nav-link", data: { turbo: false } %>
+          </li>
+        <% else %>
+          <!-- Links de Login e Registrar (visíveis apenas para usuários não logados) -->
+          <li class="nav-item">
+            <%= link_to 'Login', new_user_session_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'Registrar-se', new_user_registration_path, class: "nav-link" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,24 @@
+development:
+  adapter: postgresql
+  encoding: unicode
+  database: byteblog_development
+  pool: 5
+  username: byteblog
+  password: patomanco123
+
+test:
+  adapter: postgresql
+  encoding: unicode
+  database: byteblog_test
+  pool: 5
+  username: byteblog
+  password: patomanco123
+
+production:
+  adapter: postgresql
+  encoding: unicode
+  database: byteblog_production
+  pool: 5
+  username: byteblog
+  password: patomanco123
+  host: localhost

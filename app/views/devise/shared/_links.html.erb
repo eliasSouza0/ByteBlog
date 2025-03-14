@@ -1,0 +1,38 @@
+<%- if controller_name != 'sessions' %>
+  <!-- Verifica se o controlador atual não é 'sessions'. Isso impede que o link de login apareça na página de login -->
+  <%= link_to "Login", new_session_path(resource_name), class: "text-link" %><br />
+  <!-- Cria um link para a página de login, que será exibido se o controlador não for 'sessions' -->
+<% end %>
+
+<%- if devise_mapping.registerable? && controller_name != 'registrations' %>
+  <!-- Verifica se o Devise está configurado para permitir registro (registerable) e se o controlador atual não é 'registrations' -->
+  <%= link_to "Registrar-se", new_registration_path(resource_name), class: "text-link" %><br />
+  <!-- Cria um link para a página de registro, exibido se o controlador não for 'registrations' -->
+<% end %>
+
+<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+  <!-- Verifica se o Devise está configurado para permitir recuperação de senha (recoverable), e se o controlador atual não é 'passwords' ou 'registrations' -->
+  <%= link_to "Esqueceu sua senha?", new_password_path(resource_name), class: "text-link" %><br />
+  <!-- Cria um link para a página de recuperação de senha, exibido se o controlador não for 'passwords' ou 'registrations' -->
+<% end %>
+
+<%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
+  <!-- Verifica se o Devise está configurado para permitir confirmação de e-mail (confirmable), e se o controlador atual não é 'confirmations' -->
+  <%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name), class: "text-link" %><br />
+  <!-- Cria um link para a página de reenvio de instruções de confirmação de e-mail, exibido se o controlador não for 'confirmations' -->
+<% end %>
+
+<%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
+  <!-- Verifica se o Devise está configurado para permitir o bloqueio de conta (lockable), se o desbloqueio por e-mail está habilitado, e se o controlador atual não é 'unlocks' -->
+  <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "text-link" %><br />
+  <!-- Cria um link para a página de recuperação de desbloqueio de conta, exibido se o controlador não for 'unlocks' -->
+<% end %>
+
+<%- if devise_mapping.omniauthable? %>
+  <!-- Verifica se o Devise está configurado para permitir login com provedores de OAuth (OmniAuth) -->
+  <%- resource_class.omniauth_providers.each do |provider| %>
+    <!-- Itera sobre todos os provedores de autenticação (como Google, Facebook, etc.) configurados no Devise -->
+    <%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}", omniauth_authorize_path(resource_name, provider), class: "btn btn-secondary w-100", data: { turbo: false } %><br />
+    <!-- Cria um botão para login com cada provedor de autenticação, usando o nome do provedor para o texto do botão -->
+  <% end %>
+<% end %>

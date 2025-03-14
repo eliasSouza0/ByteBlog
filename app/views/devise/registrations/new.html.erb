@@ -1,0 +1,65 @@
+<h2 class="text-center mb-4">Bem vindo ao ByteBlog!</h2>
+<!-- Exibe um título centralizado com a saudação para o usuário -->
+
+<% if resource.errors.any? %>
+  <!-- Verifica se existem erros de validação para o usuário (exemplo: email já registrado, etc.) -->
+  <div class="alert alert-danger">
+    <!-- Cria um bloco de alerta com estilo de erro -->
+    <ul>
+      <% resource.errors.full_messages.each do |message| %>
+        <!-- Para cada erro, exibe uma mensagem -->
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+<!-- Fim do bloco de exibição de erros -->
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "form-signin" }) do |f| %>
+  <!-- Inicia o formulário para registro do usuário. 'resource' se refere ao objeto User e 'f' é o formulário de dados -->
+
+  <div class="mb-3">
+    <%= f.label :name, "Nome", class: "form-label" %>
+    <!-- Cria um campo de entrada para o nome do usuário, com label "Nome" -->
+    <%= f.text_field :name, required: true, class: "form-control", placeholder: "Digite seu nome" %>
+    <!-- Cria o campo de texto para o nome do usuário. O campo é obrigatório e utiliza a classe 'form-control' para estilização -->
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :username, "Nome de Usuário", class: "form-label" %>
+    <!-- Cria um campo de entrada para o nome de usuário, com label "Nome de Usuário" -->
+    <%= f.text_field :username, required: true, class: "form-control", placeholder: "Digite seu nome de usuário" %>
+    <!-- Cria o campo de texto para o nome de usuário. O campo é obrigatório e utiliza a classe 'form-control' para estilização -->
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :email, class: "form-label" %>
+    <!-- Cria um campo de entrada para o email do usuário -->
+    <%= f.email_field :email, required: true, class: "form-control", placeholder: "Digite seu melhor e-mail" %>
+    <!-- Cria o campo de entrada de email. O campo é obrigatório e utiliza a classe 'form-control' para estilização -->
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password, "Senha", class: "form-label" %>
+    <!-- Cria um campo para a senha com o respectivo label -->
+    <% if @minimum_password_length %>
+    <em>(<%= @minimum_password_length %> caracteres no minimo)</em>
+    <!-- Exibe a exigência mínima de comprimento de senha, se existir -->
+    <% end %><br />
+    <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "Digite sua senha"  %>
+    <!-- Cria o campo de entrada para a senha com a sugestão de não usar o preenchimento automático -->
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password_confirmation, "Confirmação de Senha", class: "form-label" %>
+    <!-- Cria um campo de entrada para confirmar a senha -->
+    <%= f.password_field :password_confirmation, required: true, class: "form-control", placeholder: "Confirme sua senha" %>
+    <!-- Cria o campo de confirmação da senha. O campo é obrigatório e utiliza a classe 'form-control' para estilização -->
+  </div>
+
+  <div class="text-center">
+    <%= f.submit "Registrar", class: "btn btn-primary w-100" %>
+    <!-- Cria o botão de submit com o texto "Registrar", com estilo de botão primário e largura total -->
+  </div>
+<% end %>
+
